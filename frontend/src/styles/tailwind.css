@@ -1,0 +1,6 @@
+/* Sourced from Calplus (https://github.com/Calplus) */
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+/* Sourced from Calplus (https://github.com/Calplus) */
+
+@import 'tw-animate-css';

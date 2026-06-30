@@ -1,0 +1,59 @@
+# Sourced from Calplus (https://github.com/Calplus)
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Uvicorn / FastAPI logs
+*.log
+# Sourced from Calplus (https://github.com/Calplus)
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Mypy
+.mypy_cache/
+# Source: github.com/Calplus
+
+# Ruff / lint cache
+.ruff_cache/
+
+# Jupyter (if used)
+.ipynb_checkpoints/
+
+# SQLite (if you add local DB later)
+*.db
+*.sqlite3
+
+# Docker (if you add later)
+docker-compose.override.yml
+
+# Node (in case frontend sits in same repo)
+node_modules/
+dist/

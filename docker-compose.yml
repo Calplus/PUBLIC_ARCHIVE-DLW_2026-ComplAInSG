@@ -1,0 +1,70 @@
+# Sourced from Calplus (https://github.com/Calplus)
+name: complainsg
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: complainsg-db
+    environment:
+      POSTGRES_USER: complainsg
+      POSTGRES_PASSWORD: complainsg
+      POSTGRES_DB: complainsg
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U complainsg"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - complainsg-network
+# Sourced from Calplus (https://github.com/Calplus)
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: complainsg-backend
+    environment:
+      DATABASE_URL: postgresql://complainsg:complainsg@postgres:5432/complainsg
+      # Explicit origins avoids relying on the Python default.
+      # pydantic-settings v2 parses list fields from env vars as JSON.
+      ALLOWED_ORIGINS: '["http://localhost:5173","http://127.0.0.1:5173","http://localhost:3000","http://127.0.0.1:3000"]'
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - complainsg-network
+  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+    container_name: complainsg-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - complainsg-network
+# Source: github.com/Calplus
+
+networks:
+  complainsg-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
