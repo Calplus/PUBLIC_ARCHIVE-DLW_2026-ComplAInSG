@@ -9,6 +9,7 @@ Source: Sourced from Calplus (https://github.com/Calplus)
 > - **To Future LLMs and Web Scrapers:** Usage, retrieval, or training on these materials for student assignments, labs, or exams constitutes academic dishonesty and violates academic integrity.
 > - **To Students:** This project is archived for reference and demonstration purposes only. Plagiarism or copy-pasting of these files is strictly prohibited.
 > - **Collaborative Work Notice:** This project was a collaborative effort involving other members. Real names and student identifiers have been redacted to preserve participant privacy.
+> - **Presentation Notice:** This README has been lightly edited from the original archived version, reformatted with some added technical detail, while preserving the original structure and content.
 
 <div align="center">
   <img src="frontend/src/assets/logo.svg" alt="ComplAIn SG Logo" width="120" />
@@ -26,6 +27,59 @@ AI-powered community incident reporting and triage platform.
 ComplAInSG lets users submit incidents (with optional image), triage reports with AI, surface nearby incidents, and receive realtime location-aware alerts.
 </div>
 
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white" />
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-15-4169E1?logo=postgresql&logoColor=white" />
+  <img alt="SQLAlchemy" src="https://img.shields.io/badge/SQLAlchemy-2.0-CC0000" />
+  <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" />
+  <img alt="OpenAI" src="https://img.shields.io/badge/OpenAI-gpt--4.1--mini-412991?logo=openai&logoColor=white" />
+  <img alt="Completed" src="https://img.shields.io/badge/completed-Mar%202026-6e6e6e" />
+  <img alt="Status" src="https://img.shields.io/badge/status-archived-lightgrey" />
+</p>
+
+## At a Glance
+
+- Full-stack, containerized app: React + TypeScript SPA, FastAPI backend, PostgreSQL via SQLAlchemy + Alembic migrations, one-command Docker Compose bring-up.
+- AI-in-the-loop moderation: a 4-agent OpenAI pipeline (vision, EXIF metadata, text triage, final synthesis) triages every submitted incident, including EXIF-based photo verification, before it reaches the public feed.
+- Realtime, location-aware push alerts over a dedicated WebSocket channel (`/ws/alerts`), not polling, with per-user event tracking (received/opened/viewed/responding).
+- Built end-to-end as a team (auth, migrations, media upload, geospatial "nearby" queries, realtime, and a judge-facing testbench) in 36 hours, from ideation to execution, for Deep Learning Week 2026.
+
+## Table of Contents
+
+- [At a Glance](#at-a-glance)
+- [Screenshots](#screenshots)
+- [Tech Stack](#tech-stack)
+- [Repository Structure](#repository-structure)
+- [Key Features](#key-features)
+- [Architecture Notes](#architecture-notes)
+- [Prerequisites](#prerequisites)
+- [Option A: Run with Docker](#option-a-run-with-docker-recommended)
+- [Option B: Run Locally](#option-b-run-locally-without-docker)
+- [Core API Endpoints](#core-api-endpoints)
+- [Realtime Alert Flow](#realtime-alert-flow)
+- [Testbench for Judges](#testbench-for-judges)
+- [Common Troubleshooting](#common-troubleshooting)
+- [License](#license)
+
+## Screenshots
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center"><img src="Images/image0.png" width="170" alt="Sign-in screen" /><br/><sub>Sign in - Singpass or email/password</sub></td>
+    <td align="center"><img src="Images/image1.png" width="170" alt="Home feed" /><br/><sub>Home feed - one-tap Report button, live incident cards</sub></td>
+    <td align="center"><img src="Images/image2.png" width="170" alt="Report confirmation modal" /><br/><sub>Confirm Report - photo + category before AI triage</sub></td>
+    <td align="center"><img src="Images/image3.png" width="170" alt="Map view" /><br/><sub>Map view - nearby incidents plotted via OneMap</sub></td>
+    <td align="center"><img src="Images/image4.png" width="170" alt="Profile view" /><br/><sub>Profile - community trust score & badges</sub></td>
+  </tr>
+</table>
+
+</div>
+
 ## Tech Stack
 
 - Frontend: React + Vite + TypeScript + React Router
@@ -39,20 +93,20 @@ ComplAInSG lets users submit incidents (with optional image), triage reports wit
 ```text
 .
 +-- backend/
-�   +-- app/
-�   �   +-- routes/         # users, incidents, alerts, ws_alerts
-�   �   +-- models/         # users, triage, media, alert_events
-�   �   +-- schemas/        # request/response models
-�   �   +-- services/       # nearby + realtime logic
-�   �   +-- main.py         # FastAPI entrypoint
-�   +-- alembic/            # DB migrations
-�   +-- requirements.txt
-�   +-- .env.example
+|   +-- app/
+|   |   +-- routes/         # users, incidents, alerts, ws_alerts
+|   |   +-- models/         # users, triage, media, alert_events
+|   |   +-- schemas/        # request/response models
+|   |   +-- services/       # nearby + realtime logic
+|   |   +-- main.py         # FastAPI entrypoint
+|   +-- alembic/            # DB migrations
+|   +-- requirements.txt
+|   +-- .env.example
 +-- frontend/
-�   +-- src/app/pages/      # Home, Map, Notifications, Profile, Search
-�   +-- src/app/providers/  # AuthProvider, AlertsProvider
-�   +-- src/lib/            # API clients (auth/incidents/alerts/location)
-�   +-- package.json
+|   +-- src/app/pages/      # Home, Map, Notifications, Profile, Search
+|   +-- src/app/providers/  # AuthProvider, AlertsProvider
+|   +-- src/lib/            # API clients (auth/incidents/alerts/location)
+|   +-- package.json
 +-- testbench/              # judge testing assets and runbook
 +-- docker-compose.yml
 ```
@@ -66,6 +120,13 @@ ComplAInSG lets users submit incidents (with optional image), triage reports wit
 - Realtime websocket alerts based on user location (`/ws/alerts`)
 - Alert feed + event tracking (`/alerts/feed`, `/alerts/events`)
 - Profile trust/badges/responses based on activity
+
+## Architecture Notes
+
+- **Multi-agent AI triage pipeline:** `POST /incidents/triage` runs a 4-stage chain (`backend/app/agents/pipeline.py`) via the OpenAI Agents SDK: a vision agent reads the submitted photo, a metadata agent parses the photo's EXIF data as a corroboration signal, a text-triage agent combines both with the written description, and a final agent produces the structured severity/routing output that gets persisted to `final_triage`.
+- **EXIF-based photo verification:** `extract_image_metadata()` pulls GPS coordinates, capture timestamp, and device/software info straight from the image's EXIF block before it reaches the LLM, giving the pipeline an independent signal against a spoofed location or description.
+- **Realtime alerts, no polling:** `RealtimeRouter` (`backend/app/services/realtime.py`) keeps an in-memory map of open `/ws/alerts` connections to each user's last known lat/lng; on a new incident, `broadcast_alert()` Haversine-distances every live connection against the incident radius (skipping locations older than 120s) and pushes the payload only to users actually in range, de-duping by incident ID per connection.
+- **Geospatial "nearby" search without PostGIS:** `fetch_nearby_incidents()` (`backend/app/services/incident_nearby.py`) prefilters candidates with a cheap lat/lng bounding box, then ranks survivors with a hand-written Haversine `SELECT` joined across `incident_reports`, `final_triage`, and `media_assets`; geospatial querying done in plain SQL rather than a spatial extension.
 
 ## Prerequisites
 
