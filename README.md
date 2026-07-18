@@ -74,10 +74,16 @@ ComplAInSG lets users submit incidents (with optional image), triage reports wit
     <td align="center"><img src="Images/image1.png" width="250" alt="Home feed" /><br/><sub>Home feed - one-tap Report button, live incident cards</sub></td>
     <td align="center"><img src="Images/image2.png" width="250" alt="Report confirmation modal" /><br/><sub>Confirm Report - photo + category before AI triage</sub></td>
   </tr>
+</table>
+
+</div>
+
+<div align="center">
+
+<table>
   <tr>
     <td align="center"><img src="Images/image3.png" width="250" alt="Map view" /><br/><sub>Map view - nearby incidents plotted via OneMap</sub></td>
     <td align="center"><img src="Images/image4.png" width="250" alt="Profile view" /><br/><sub>Profile - community trust score & badges</sub></td>
-    <td></td>
   </tr>
 </table>
 
