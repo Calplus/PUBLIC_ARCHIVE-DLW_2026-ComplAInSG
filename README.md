@@ -70,11 +70,14 @@ ComplAInSG lets users submit incidents (with optional image), triage reports wit
 
 <table>
   <tr>
-    <td align="center"><img src="Images/image0.png" width="170" alt="Sign-in screen" /><br/><sub>Sign in - Singpass or email/password</sub></td>
-    <td align="center"><img src="Images/image1.png" width="170" alt="Home feed" /><br/><sub>Home feed - one-tap Report button, live incident cards</sub></td>
-    <td align="center"><img src="Images/image2.png" width="170" alt="Report confirmation modal" /><br/><sub>Confirm Report - photo + category before AI triage</sub></td>
-    <td align="center"><img src="Images/image3.png" width="170" alt="Map view" /><br/><sub>Map view - nearby incidents plotted via OneMap</sub></td>
-    <td align="center"><img src="Images/image4.png" width="170" alt="Profile view" /><br/><sub>Profile - community trust score & badges</sub></td>
+    <td align="center"><img src="Images/image0.png" width="250" alt="Sign-in screen" /><br/><sub>Sign in - Singpass or email/password</sub></td>
+    <td align="center"><img src="Images/image1.png" width="250" alt="Home feed" /><br/><sub>Home feed - one-tap Report button, live incident cards</sub></td>
+    <td align="center"><img src="Images/image2.png" width="250" alt="Report confirmation modal" /><br/><sub>Confirm Report - photo + category before AI triage</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="Images/image3.png" width="250" alt="Map view" /><br/><sub>Map view - nearby incidents plotted via OneMap</sub></td>
+    <td align="center"><img src="Images/image4.png" width="250" alt="Profile view" /><br/><sub>Profile - community trust score & badges</sub></td>
+    <td></td>
   </tr>
 </table>
 
